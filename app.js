@@ -1,6 +1,6 @@
-// ===== Pair Tinder - Real Posters Deck =====
-// 25 карточек с настоящими постерами фильмов/сериалов и фото блюд.
-// Русские описания, кнопка лайка, эффекты фона.
+// ===== Pair Tinder - Fixed Deck =====
+// 25 карточек с постерами, русскими описаниями, кнопкой лайка.
+// Исправлены ошибки позиционирования и отображения.
 
 const DECK = [
   // === MOVIES with REAL POSTER URLs ===
@@ -33,7 +33,7 @@ const DECK = [
   { id: 'f6', kind: 'food', title: 'Бефстроганов', sub: 'Точное французское блюдо из тонко нарезанного говяжьего мяса в сливочно-томатном соусе. Состав: говядина, лук, чеснок, помидоры, сметана, специи, масливочное масло.', tag: 'Ужин', calories: '620 ккал', poster: 'https://images.unsplash.com/photo-1612873471031-816f2f8adc2e?w=500&h=300&fit=crop' },
   { id: 'f7', kind: 'food', title: 'Омлет с овощами', sub: 'Пушистый омлет с сочетанием болгарского перца, томата и шпината. Состав: яйца, перец bell, помидор, шпинат, соль, перец, масло растительное.', tag: 'Ужин', calories: '310 ккал', poster: 'https://images.unsplash.com/photo-1571807768152-83c165b9c8e4?w=500&h=300&fit=crop' },
   { id: 'f7', kind: 'food', title: 'Торт "Медовик"', sub: 'Многослойный торт с медовым кремом и нежным бисквитом. Состав: мука, мед, яйца, сметана, сахар, масло сливочное, ванильный экстракт.', tag: 'Десерт', calories: '480 ккал', poster: 'https://images.unsplash.com/photo-1619762602368-6884f616672e?w=500&h=300&fit=crop' },
-  { id: 'f8', kind: 'food', title: 'Пельмени с соусом', sub: 'Тесто с мясным фаршем вкусное пельмень, традиционное блюдо сибирской кухни. Состав: мясной фарш, лук, специи, тесто, подсолнечное масло, уксус.', tag: 'Ужин', calories: '520 ккал', poster: 'https://images.unsplash.com/photo-1552519327-c5a7f3e1f3c9?w=500&h=300&fit=crop' },
+  { id: 'f8', kind: 'food', title: 'Пельмени с соусом', sub: 'Тесто с мясным фаршем вкусное пельмень, традиционное блюдо сибирской кухни. Состав: мяной фарш, лук, специи, тесто, подсолнечное масло, уксус.', tag: 'Ужин', calories: '520 ккал', poster: 'https://images.unsplash.com/photo-1552519327-c5a7f3e1f3c9?w=500&h=300&fit=crop' },
   { id: 'f9', kind: 'food', title: 'Шашлык', sub: 'Кусочки мяса (обычно свинины или говядины) на шамбаре, жареные на углях с ароматом дыма и специй. Состав: мясо (свинина/говядина), лук, специи, шамбар, приправа для шашлыка.', tag: 'Ужин', calories: '650 ккал', poster: 'https://images.unsplash.com/photo-1565559623873-9e3e7c128e7e?w=500&h=300&fit=crop' }
 ];
 
@@ -134,16 +134,6 @@ function render() {
   const emptyEl = document.getElementById('deck-empty');
   const c = state.current;
   const badgeEl = document.getElementById('card-badge');
-  if (!badgeEl) badgeEl = document.getElementById('card-like-badge');
-  
-  // Update card content
-  const headerEl = document.getElementById('card-header');
-  const emojiEl = document.getElementById('card-emoji');
-  const titleEl = document.getElementById('card-title');
-  const subEl = document.getElementById('card-sub');
-  const tagEl = document.getElementById('card-tag');
-  const hintEl = document.getElementById('card-hint');
-  const badgeDisplayEl = document.getElementById('card-badge-display');
   
   if (!c) {
     if (cardEl) cardEl.classList.add('hidden');
@@ -154,26 +144,35 @@ function render() {
   if (cardEl) cardEl.classList.remove('hidden');
   
   // Set poster image from URL
-  if (headerEl) {
-    if (c.poster) {
-      headerEl.style.backgroundImage = `url('${c.poster}')`;
-      headerEl.classList.add('poster');
-      headerEl.classList.remove('emoji');
-    } else {
-      headerEl.classList.add('emoji');
-      headerEl.classList.remove('poster');
-      if (emojiEl) emojiEl.style.display = 'block';
-      if (emojiEl) emojiEl.textContent = c.emoji;
-    }
+  const headerEl = document.getElementById('card-header');
+  const emojiEl = document.getElementById('card-emoji');
+  const titleEl = document.getElementById('card-title');
+  const subEl = document.getElementById('card-sub');
+  const tagEl = document.getElementById('card-tag');
+  const hintEl = document.getElementById('card-hint');
+  
+  if (!headerEl || !titleEl || !subEl) return;
+  
+  // Set poster image
+  if (c.poster) {
+    headerEl.style.backgroundImage = `url('${c.poster}')`;
+    headerEl.classList.add('poster');
+    headerEl.classList.remove('emoji');
+  } else {
+    headerEl.classList.add('emoji');
+    headerEl.classList.remove('poster');
+    if (emojiEl) emojiEl.style.display = 'block';
+    if (emojiEl) emojiEl.textContent = c.emoji;
   }
   
   // Title
-  if (titleEl) titleEl.textContent = c.title;
+  titleEl.textContent = c.title;
   
   // Description in Russian (always)
-  if (subEl) subEl.textContent = c.sub;
+  subEl.textContent = c.sub;
   
   // Genre tag
+  const tagEl = document.getElementById('card-tag');
   if (tagEl) {
     tagEl.textContent = c.tag || '';
     tagEl.style.display = 'inline-block';
@@ -193,28 +192,28 @@ function render() {
     }
   }
   
-  // Like badge - ALWAYS visible (user complained "нету лайк")
-  if (badgeDisplayEl) {
+  // Like badge - ALWAYS visible now (fixed ID issue)
+  if (badgeEl) {
     if (state.otherLiked.has(c.id)) {
-      badgeDisplayEl.textContent = '❤️';
-      badgeDisplayEl.style.color = '#ff6b6b';
-      badgeDisplayEl.style.fontSize = '18px';
-      badgeDisplayEl.style.transition = 'opacity 0.3s';
-      badgeDisplayEl.style.opacity = '1';
+      badgeEl.textContent = '❤️';
+      badgeEl.style.color = '#ff6b6b';
+      badgeEl.style.fontSize = '18px';
+      badgeEl.style.transition = 'opacity 0.3s';
+      badgeEl.style.opacity = '1';
     } else {
-      badgeDisplayEl.style.opacity = '0.3';
+      badgeEl.style.opacity = '0.3';
     }
   }
   
-  // Staggered positioning
-  setupCardPosition(cardEl);
+  // Position card
+  positionCard(cardEl);
 }
 
-function setupCardPosition(el) {
+function positionCard(el) {
   if (!el) return;
-  const x = (Math.random() - 0.5) * 120;
-  const y = (Math.random() - 0.5) * 120;
-  el.style.transform = `translate(${x}px, ${y}px) scale(${0.8 + Math.random() * 0.3})`;
+  const x = (Math.random() - 0.5) * 100;
+  const y = (Math.random() - 0.5) * 100;
+  el.style.transform = `translate(${x}px, ${y}px) scale(${0.85 + Math.random() * 0.25})`;
   el.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
   el.style.zIndex = state.consumed.has(state.current.id) ? '0' : '5';
 }
@@ -229,7 +228,6 @@ function showMatch(id) {
   if (cardEl) cardEl.textContent = c.title + ' — ' + c.sub;
   const m = document.getElementById('match');
   if (m) m.classList.remove('hidden');
-  // Trigger match animation
   if (emojiEl) emojiEl.classList.add('match-pop');
   setTimeout(() => emojiEl.classList.remove('match-pop'), 900);
 }

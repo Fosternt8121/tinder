@@ -32,14 +32,17 @@
       <button type="button" class="filter" data-filter="food">Еда</button>
     </div>
     <main class="stage">
-      <div id="card" class="card">
-        <div class="card-header poster emoji" id="card-header"></div>
-        <div class="card__content">
-          <div id="card-emoji" class="card__emoji"></div>
-          <h2 id="card-title" class="card__title"></h2>
-          <p id="card-sub" class="card__sub"></p>
-          <div id="card-hint" class="card__hint"></div>
-          <div id="card-badge" class="card__badge"></div>
+      <!-- Контейнер для позиционирования карточки -->
+      <div class="card-container" id="card-container">
+        <div id="card" class="card">
+          <div class="card-header poster emoji" id="card-header"></div>
+          <div class="card__content">
+            <div id="card-emoji" class="card__emoji"></div>
+            <h2 id="card-title" class="card__title"></h2>
+            <p id="card-sub" class="card__sub"></p>
+            <div id="card-hint" class="card__hint"></div>
+            <div id="card-badge" class="card__badge"></div>
+          </div>
         </div>
       </div>
       <div id="deck-empty" class="deck-empty hidden">Конец</div>
