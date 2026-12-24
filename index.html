@@ -14,9 +14,9 @@
 <div id="app">
   <section id="pair-screen" class="screen">
     <h1>Парный тиндер</h1>
-    <p class="muted">Два устройства в одной Wi-Fi. Введите IP другого устройства (или код пары), чтобы начать.</p>
+    <p class="muted">Два устройства в одной Wi-Fi. Введите код комнаты, чтобы начать.</p>
     <div class="pair-form">
-      <input id="pair-input" type="text" placeholder="IP, например 192.168.1.10" autocomplete="off">
+      <input id="pair-input" type="text" placeholder="Код комнаты, например ABC-123" autocomplete="off">
       <button id="pair-btn" type="button">Подключиться</button>
     </div>
     <p id="pair-hint" class="muted"></p>
@@ -33,11 +33,14 @@
     </div>
     <main class="stage">
       <div id="card" class="card">
-        <div id="card-emoji" class="card__emoji"></div>
-        <h2 id="card-title" class="card__title"></h2>
-        <p id="card-sub" class="card__sub"></p>
-        <div id="card-hint" class="card__hint"></div>
-        <div id="card-badge" class="card__badge"></div>
+        <div class="card-header poster emoji" id="card-header"></div>
+        <div class="card__content">
+          <div id="card-emoji" class="card__emoji"></div>
+          <h2 id="card-title" class="card__title"></h2>
+          <p id="card-sub" class="card__sub"></p>
+          <div id="card-hint" class="card__hint"></div>
+          <div id="card-badge" class="card__badge"></div>
+        </div>
       </div>
       <div id="deck-empty" class="deck-empty hidden">Конец</div>
       <div id="actions" class="actions">
