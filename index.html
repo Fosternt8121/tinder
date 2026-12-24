@@ -4,11 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
-<meta name="description" content="Парный тиндер — пара свайпов: фильмы и еда, находки и мэтчи между двумя устройствами">
+<meta name="description" content="Парный тиндер — свайпы фильмов и еды в одной Wi-Fi">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Парный тиндер</title>
-<link rel="stylesheet" href="styles.css">
+<title>Парный тиндер</style>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #1a1030; color: #e0e0e0; padding: 20px; touch-action: none; }
+  #app { max-width: 400px; margin: 0 auto; }
+  .screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .screen.hidden { display: none; }
+  .topbar { width: 100%; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #3a2a4a; }
+  .topbar__title { font-size: 20px; font-weight: 600; }
+  .topbar__conn { font-size: 12px; opacity: 0.7; }
+  .filters { width: 100%; display: flex; gap: 12px; margin: 16px 0; flex-wrap: wrap; justify-content: center; }
+  .filters button { padding: 8px 16px; border: none; border-radius: 20px; background: #2a1a4a; color: #e0e0e0; cursor: pointer; font-size: 14px; }
+  .filters button.active { background: #7c3aed; color: #fff; }
+  .card { width: 100%; max-width: 300px; background: #0f0f23; border-radius: 20px; padding: 24px; text-align: center; margin: 16px 0; transition: transform 0.2s; touch-action: none; user-select: none; }
+  .card:hover { transform: translateY(-4px); }
+  .card.hidden { display: none; }
+  .card__emoji { font-size: 64px; margin-bottom: 12px; }
+  .card__title { font-size: 20px; margin-bottom: 8px; }
+  .card__sub { font-size: 14px; opacity: 0.8; }
+  .actions { width: 100%; display: flex; justify-content: space-between; margin-top: 24px; }
+  .action { width: 44px; height: 44px; border: none; border-radius: 50%; font-size: 20px; cursor: pointer; }
+  .action--no { background: #3a1a2e; color: #ff5f5f; }
+  .action--yes { background: #1e3a2a; color: #ff5f5f; }
+  .match { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 100; }
+  .match.hidden { display: none; }
+  .match__emoji { font-size: 80px; margin-bottom: 16px; }
+  .match__title { font-size: 32px; color: #ffd166; }
+  .match__card { font-size: 18px; margin: 8px 0; }
+  .match__sub { opacity: 0.7; }
+  .match__close { padding: 10px 20px; border: none; border-radius: 20px; background: #7c3aed; color: #fff; cursor: pointer; }
+  .pair-form { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+  .pair-form input { padding: 12px; border: none; border-radius: 20px; background: #2a1a4a; color: #e0e0e0; width: 100%; max-width: 200px; }
+  .pair-form button { padding: 12px 20px; border: none; border-radius: 20px; background: #7c3aed; color: #fff; cursor: pointer; }
+  .muted { opacity: 0.7; font-size: 14px; text-align: center; }
+</style>
 </head>
 <body>
 <div id="app">
@@ -22,39 +55,33 @@
     <p id="pair-hint" class="muted"></p>
   </section>
   <section id="main-screen" class="screen hidden">
-    <header class="topbar">
+    <div class="topbar">
       <h1 class="topbar__title">Парный тиндер</h1>
-      <div id="conn" class="topbar__conn">Синхронизация: нет</div>
-    </header>
+      <div class="topbar__conn">Синхронизация: нет</div>
+    </div>
     <div class="filters">
       <button type="button" class="filter active" data-filter="all">Все</button>
       <button type="button" class="filter" data-filter="movie">Фильмы</button>
       <button type="button" class="filter" data-filter="food">Еда</button>
     </div>
-    <main class="stage">
-      <!-- Контейнер для позиционирования карточки -->
-      <div class="card-container" id="card-container">
-        <div id="card" class="card">
-          <div class="card-header poster emoji" id="card-header"></div>
-          <div class="card__content">
-            <div id="card-emoji" class="card__emoji"></div>
-            <h2 id="card-title" class="card__title"></h2>
-            <p id="card-sub" class="card__sub"></p>
-            <div id="card-hint" class="card__hint"></div>
-            <div id="card-badge" class="card__badge"></div>
-          </div>
-        </div>
+    <div class="card" id="card">
+      <div class="card__emoji" id="card-emoji"></div>
+      <h2 class="card__title" id="card-title"></h2>
+      <p class="card__sub" id="card-sub"></p>
+      <div style="margin: 16px 0; text-align: center;">
+        <span id="card-badge" style="display:inline-block; margin:0 4px; font-size:18px; color:#ff5f5f; opacity:0.3;">❤️</span>
       </div>
-      <div id="deck-empty" class="deck-empty hidden">Конец</div>
-      <div id="actions" class="actions">
-        <button type="button" id="btn-no" class="action action--no">✕</button>
-        <button type="button" id="btn-yes" class="action action--yes">❤</button>
-      </div>
-    </main>
+      <p id="card-hint" style="font-size:12px; opacity:0.6; margin-top:8px;"></p>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-no" class="action action--no">✕</button>
+      <button type="button" id="btn-yes" class="action action--yes">❤</button>
+    </div>
+    <div id="deck-empty" style="margin-top:40px; opacity:0.6; display:none; text-align:center; width:100%;">Конец</div>
     <div id="match" class="match hidden">
-      <div id="match-emoji" class="match__emoji"></div>
+      <div class="match__emoji" id="match-emoji"></div>
       <h2 class="match__title">Мэтч!</h2>
-      <p id="match-card" class="match__card"></p>
+      <p class="match__card" id="match-card"></p>
       <p class="match__sub">Оба выбрали эту карточку</p>
       <button type="button" id="match-close" class="match__close">Закрыть</button>
     </div>
