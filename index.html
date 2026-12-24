@@ -2,51 +2,53 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#7c3aed">
 <meta name="description" content="Парный тиндер — свайпы фильмов и еды">
 <title>Парный тиндер</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:sans-serif;background:#1a1030;color:#e0e0e0;padding:20px;touch-action:none;user-select:none}
-  #app{max-width:420px;margin:20px auto}
-  .screen{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0f0f23;border-radius:16px;padding:24px}
-  .screen.hidden{display:none}
+  body{font-family:sans-serif;background:#0f0f23;color:#e0e0e0;padding:20px;touch-action:none;user-select:none}
+  #app{max-width:420px;margin:0 auto}
+  .screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+  .screen.hidden{display:none !important}
   .topbar{width:100%;padding:0 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3a2a4a}
   .topbar__title{font-size:18px;font-weight:600}
-  .topbar__conn{font-size:12px;opacity:0.7}
+  .topbar__conn{font-size:12px;opacity:0.6}
   .filters{width:100%;display:flex;gap:8px;margin:12px 0;flex-wrap:wrap;justify-content:center}
-  .filters button{padding:6px 12px;border:none;border-radius:20px;background:#2a1a4a;color:#e0e0e0;font-size:13px;cursor:pointer}
+  .filters button{padding:6px 14px;border:none;border-radius:20px;background:#2a1a4a;color:#e0e0e0;font-size:14px;cursor:pointer}
   .filters button.active{background:#7c3aed;color:#fff}
-  .card{width:100%;max-width:320px;background:#0f0f23;border-radius:20px;padding:24px;text-align:center;margin:16px 0;transition:transform 0.2s;touch-action:none;user-select:none}
+  .card{width:100%;max-width:340px;background:#1a1030;border-radius:24px;padding:24px;text-align:center;margin:16px 0;touch-action:none;user-select:none;position:relative}
   .card.hidden{display:none}
-  .card__emoji{font-size:56px;margin-bottom:8px}
-  .card__title{font-size:18px;margin-bottom:4px}
-  .card__sub{font-size:13px;opacity:0.7}
+  .card__poster{width:100%;height:220px;border-radius:16px;background-size:cover;background-position:center;margin-bottom:16px;background:#1a1030}
+  .card__emoji{font-size:64px;width:100%;height:220px;display:flex;align-items:center;justify-content:center;background:#1a1030;border-radius:16px;margin-bottom:16px}
+  .card__title{font-size:20px;font-weight:600;margin-bottom:6px}
+  .card__sub{font-size:14px;opacity:0.8;line-height:1.4}
+  .card__badge{position:absolute;top:12px;right:12px;font-size:18px;opacity:0.3}
   .actions{width:100%;display:flex;justify-content:space-between;margin-top:20px}
-  .action{width:36px;height:36px;border:none;border-radius:50%;font-size:16px;cursor:pointer}
+  .action{width:40px;height:40px;border:none;border-radius:50%;font-size:18px;cursor:pointer}
   .action--no{background:#3a1a2e;color:#ff5f5f}
   .action--yes{background:#1e3a2a;color:#ff5f5f}
-  .match{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+  .match{position:fixed;inset:0;background:rgba(0,0,0,0.92);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
   .match.hidden{display:none}
-  .match__emoji{font-size:72px;margin-bottom:12px}
+  .match__emoji{font-size:80px;margin-bottom:16px}
   .match__title{font-size:28px;color:#ffd166;margin-bottom:8px}
-  .match__card{font-size:16px;margin:8px 0}
-  .match__sub{opacity:0.6;font-size:13px}
-  .match__close{padding:8px 16px;border:none;border-radius:20px;background:#7c3aed;color:#fff;font-size:14px;cursor:pointer}
-  .pair-screen{background:#0f0f23;border-radius:16px;padding:40px 24px;text-align:center}
-  .pair-screen h1{font-size:24;margin-bottom:12px}
+  .match__card{font-size:16px;margin:6px 0}
+  .match__sub{opacity:0.6;font-size:13px;margin-bottom:24px}
+  .match__close{padding:10px 20px;border:none;border-radius:20px;background:#7c3aed;color:#fff;font-size:14px;cursor:pointer}
+  .pair-screen{text-align:center}
+  .pair-screen h1{font-size:24px;margin-bottom:12px}
   .pair-screen .muted{opacity:0.7;font-size:14px;margin-bottom:24px}
   .pair-form{display:flex;flex-direction:column;gap:12px;max-width:280px;margin:0 auto}
-  .pair-form input{padding:12px;border:none;border-radius:16px;background:#2a1a4a;color:#e0e0e0;font-size:16;width:100%}
+  .pair-form input{padding:12px;border:none;border-radius:16px;background:#2a1a4a;color:#e0e0e0;font-size:16px;width:100%}
   .pair-form button{padding:12px;border:none;border-radius:16px;background:#7c3aed;color:#fff;font-size:16px;cursor:pointer}
   .hint{margin-top:8px;font-size:12px;opacity:0.5}
+  #deck-empty{margin-top:40px;opacity:0.6;display:none;text-align:center;width:100%}
 </style>
 </head>
 <body>
 <div id="app">
-  <!-- Экран ввода кода -->
-  <section id="pair-screen" class="pair-screen">
+  <section id="pair-screen" class="screen pair-screen">
     <h1>Парный тиндер</h1>
     <p class="muted">Два устройства в одной Wi-Fi. Введите код комнаты:</p>
     <div class="pair-form">
@@ -56,11 +58,10 @@
     <p id="pair-hint" class="muted"></p>
   </section>
 
-  <!-- Основной экран карточек -->
   <section id="main-screen" class="screen hidden">
     <div class="topbar">
       <span class="topbar__title">Парный тиндер</span>
-      <span class="topbar__conn">Синхронизация: BroadcastChannel</span>
+      <span class="topbar__conn">Связь: BroadcastChannel</span>
     </div>
     <div class="filters">
       <button class="filter active" data-filter="all">Все</button>
@@ -69,21 +70,19 @@
     </div>
 
     <div class="card" id="card">
+      <div class="card__poster" id="card-poster"></div>
       <div class="card__emoji" id="card-emoji"></div>
-      <h2 class="card__title" id="card-title">Выберите карточку</h2>
-      <p class="card__sub" id="card-sub">Для начала введите код комнаты на обоих устройствах</p>
-      <div style="margin:16px 0;text-align:center">
-        <span id="card-badge" style="display:inline-block;margin:0 4px;font-size:16px;color:#ff5f5f;opacity:0.3">❤️</span>
-      </div>
-      <p id="card-hint" class="hint"></p>
+      <div class="card__badge" id="card-badge">❤️</div>
+      <h2 class="card__title" id="card-title"></h2>
+      <p class="card__sub" id="card-sub"></p>
+      <p class="hint" id="card-hint"></p>
     </div>
 
     <div class="actions">
       <button type="button" id="btn-no" class="action action--no">✕</button>
       <button type="button" id="btn-yes" class="action action--yes">❤</button>
     </div>
-
-    <div id="deck-empty" style="margin-top:40px;opacity:0.6;display:none;text-align:center;width:100%">Конец</div>
+    <div id="deck-empty">Конец карточек</div>
 
     <div id="match" class="match hidden">
       <div class="match__emoji" id="match-emoji"></div>
@@ -96,21 +95,27 @@
 </div>
 
 <script>
-/* ===== НАДЕЖНЫЙ JAVASCRIPT ===== */
+/* ========== ПАРНЫЙ ТИНДЕР — РАБОЧАЯ ВЕРСИЯ ========== */
 
-// Колода карточек с постерами
 const DECK = [
-  {id:'m1',title:'Дюна',sub:'Фантастика · 2021',poster:'https://m.media-amazon.com/images/I/81-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg',genre:'Фантастика'},
-  {id:'m2',title:'Во все тяжкие',sub:'Боевик · 2008',poster:'https://m.media-amazon.com/images/I/81-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg',genre:'Боевик'},
-  {id:'m3',title:'О чём говорят мужчины',sub:'Комедия · 2003',poster:'https://m.media-amazon.com/images/I/71-tSam-AC_UY320_FMwebp_QL65_.jpg',genre:'Комедия'},
-  {id:'m4',title:'Побег из Шоушенка',sub:'Драма · 1994',poster:'https://m.media-amazon.com/images/I/51-2yB9c7RL._AC_UY320_FMwebp_QL65_.jpg',genre:'Драма'},
-  {id:'f1',title:'Сырники с икрой',sub:'Ужин · сытно',poster:'https://images.unsplash.com/photo-1544960266-cd57d636e12e?w=400&h=300&fit=crop',genre:'Ужин'},
-  {id:'f2',title:'Куриный суп-пюре',sub:'Ужин · тёплый',poster:'https://images.unsplash.com/photo-1535524940272-14e4f2a1a3e4?w=400&h=300&fit=crop',genre:'Ужин'},
-  {id:'f3',title:'Пицца на тостер',sub:'Ужин · быстро',poster:'https://images.unsplash.com/photo-1604497041578-3a5614fe3c0c?w=400&h=300&fit=crop',genre:'Ужин'},
-  {id:'f4',title:'Салат "Цезарь"',sub:'Обед · легко',poster:'https://images.unsplash.com/photo-1519726121419-f946a662d4e3?w=400&h=300&fit=crop',genre:'Обед'},
+  { id: 'm1', title: 'Дюна', sub: 'Фантастика · 2021', genre: 'Фантастика', poster: 'https://image.tmdb.org/t/p/w500/j6dGUT17L0sB5lqGQ2f5HPB5cLH.jpg', emoji: '🐍' },
+  { id: 'm2', title: 'Во все тяжкие', sub: 'Боевик · 2008', genre: 'Боевик', poster: 'https://image.tmdb.org/t/p/w500/q8mq0ArW6b6Qs1oW5Px168t0s.jpg', emoji: '💥' },
+  { id: 'm3', title: 'О чём говорят мужчины', sub: 'Комедия · 2003', genre: 'Комедия', poster: 'https://image.tmdb.org/t/p/w500/k5g5k9Yw8yqO1kQ5Wl2I6w.jpg', emoji: '😄' },
+  { id: 'm4', title: 'Побег из Шоушенка', sub: 'Драма · 1994', genre: 'Драма', poster: 'https://image.tmdb.org/t/p/w500/9cqNxxlN4uIB3Yas6Gq0Hu2y1.jpg', emoji: '🏃' },
+  { id: 'm5', title: 'Интерстеллар', sub: 'Фантастика · 2014', genre: 'Фантастика', poster: 'https://image.tmdb.org/t/p/w500/yz3b9vL2Aif6Q2Ly6h0AyR7mJ98.jpg', emoji: '🚀' },
+  { id: 'm6', title: 'Форрест Гамп', sub: 'Драма · 1994', genre: 'Драма', poster: 'https://image.tmdb.org/t/p/w500/a1Fat91tsS6P0la6yKQ16ph0tzl.jpg', emoji: '🍗' },
+  { id: 'm7', title: 'Криминальное чтиво', sub: 'Боевик · 1994', genre: 'Боевик', poster: 'https://image.tmdb.org/t/p/w500/lqj1goRGj7XS4QJj0yB97JD8fw.jpg', emoji: '🔫' },
+  { id: 'm8', title: 'Зелёная миля', sub: 'Драма · 1999', genre: 'Драма', poster: 'https://image.tmdb.org/t/p/w500/7RUZFqQvUslq8im2jRhiod.jpg', emoji: '🌿' },
+  { id: 'f1', title: 'Сырники с икрой', sub: 'Ужин · 450 ккал', genre: 'Ужин', poster: 'https://images.unsplash.com/photo-1544960266-cd57d636e12e?w=400&h=300&fit=crop', emoji: '🥞' },
+  { id: 'f2', title: 'Куриный суп', sub: 'Ужин · 280 ккал', genre: 'Ужин', poster: 'https://images.unsplash.com/photo-1535524940272-14e4f2a1a3e4?w=400&h=300&fit=crop', emoji: '🍲' },
+  { id: 'f3', title: 'Пицца', sub: 'Ужин · 320 ккал', genre: 'Ужин', poster: 'https://images.unsplash.com/photo-1604497041578-3a5614fe3c0c?w=400&h=300&fit=crop', emoji: '🍕' },
+  { id: 'f4', title: 'Салат Цезарь', sub: 'Обед · 380 ккал', genre: 'Обед', poster: 'https://images.unsplash.com/photo-1519726121419-f946a662d4e3?w=400&h=300&fit=crop', emoji: '🥗' },
+  { id: 'f5', title: 'Смузи', sub: 'Перекус · 220 ккал', genre: 'Перекус', poster: 'https://images.unsplash.com/photo-1556903907-c9089d1a181e?w=400&h=300&fit=crop', emoji: '🍌' },
+  { id: 'f6', title: 'Торт Медовик', sub: 'Десерт · 480 ккал', genre: 'Десерт', poster: 'https://images.unsplash.com/photo-1619762602368-6884f616672e?w=400&h=300&fit=crop', emoji: '🍰' }
 ];
 
-// Состояние приложения
+const DECK_BY_ID = new Map(DECK.map(d => [d.id, d]));
+
 const state = {
   paired: false,
   consumed: new Set(),
@@ -124,45 +129,143 @@ const state = {
   filter: 'all'
 };
 
-// Элементы DOM
-const cardEl = document.getElementById('card');
-const titleEl = document.getElementById('card-title');
-const subEl = document.getElementById('card-sub');
-const emojiEl = document.getElementById('card-emoji');
-const badgeEl = document.getElementById('card-badge');
-const hintEl = document.getElementById('card-hint');
-const matchEl = document.getElementById('match');
-const matchCardEl = document.getElementById('match-card');
-const matchEmojiEl = document.getElementById('match-emoji');
+let bc = null;
 
-// Инициализация после загрузки
-document.addEventListener('DOMContentLoaded', () => {
-  // Мгновенно показываем экран ввода
-  document.getElementById('pair-screen').classList.remove('hidden');
-  document.getElementById('pair-input').focus();
-  
-  // Кнопка Подключиться
-  document.getElementById('pair-btn').onclick = () => {
-    const code = document.getElementById('pair-input').value.trim();
-    if(code){
-      // Переходим на главный экран
-      goToMainScreen();
-    } else {
-      hintEl.textContent = 'Введите код комнаты';
-      hintEl.style.color = '#ff6b6b';
+function initSync() {
+  if (typeof BroadcastChannel === 'undefined') return;
+  try {
+    bc = new BroadcastChannel('pairtinder-sync');
+    bc.onmessage = (e) => {
+      if (e.data.type === 'like') {
+        state.otherLiked.add(e.data.cardId);
+        checkMatch(e.data.cardId);
+        render();
+      }
+    };
+    bc.postMessage({ type: 'hello' });
+  } catch (e) {
+    console.log('BC fail', e);
+  }
+}
+
+function connectPair() {
+  const inp = document.getElementById('pair-input');
+  const hint = document.getElementById('pair-hint');
+  const code = (inp && inp.value ? inp.value.trim() : '');
+  if (!code) {
+    if (hint) { hint.textContent = 'Введите код, например ABC-123'; hint.style.color = '#ff6b6b'; }
+    inp.focus();
+    return;
+  }
+  state.paired = true;
+  document.getElementById('pair-screen').classList.add('hidden');
+  document.getElementById('main-screen').classList.remove('hidden');
+  initSync();
+  state.current = DECK[0];
+  render();
+}
+
+function render() {
+  const c = state.current;
+  const card = document.getElementById('card');
+  const empty = document.getElementById('deck-empty');
+  const poster = document.getElementById('card-poster');
+  const emoji = document.getElementById('card-emoji');
+  const title = document.getElementById('card-title');
+  const sub = document.getElementById('card-sub');
+  const badge = document.getElementById('card-badge');
+  const hint = document.getElementById('card-hint');
+
+  if (!c) {
+    if (card) card.classList.add('hidden');
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+  if (card) card.classList.remove('hidden');
+
+  if (c.poster) {
+    poster.style.backgroundImage = "url('" + c.poster + "')";
+    poster.style.display = 'block';
+    if (emoji) emoji.style.display = 'none';
+  } else {
+    poster.style.display = 'none';
+    if (emoji) emoji.style.display = 'flex';
+    if (emoji) emoji.textContent = c.emoji;
+  }
+
+  if (title) title.textContent = c.title;
+  if (sub) sub.textContent = c.sub;
+
+  if (badge) {
+    if (state.otherLiked.has(c.id)) { badge.style.opacity = '1'; badge.style.color = '#ff5f5f'; }
+    else { badge.style.opacity = '0.3'; }
+  }
+
+  if (hint) {
+    if (state.anchor && !state.matched.has(state.anchor)) {
+      const a = DECK_BY_ID.get(state.anchor);
+      if (a && a.genre === c.genre) hint.textContent = 'Похожее под «' + a.title + '»';
+      else hint.textContent = '';
+    } else hint.textContent = '';
+  }
+}
+
+function doSwipe(dir) {
+  const c = state.current;
+  if (!c) return;
+
+  if (dir === 'left') {
+    state.consumed.add(c.id);
+    state.skipped.add(c.id);
+    state.skippedTags.add(c.genre);
+    if (bc) bc.postMessage({ type: 'pass', cardId: c.id });
+  } else {
+    state.consumed.add(c.id);
+    state.liked.add(c.id);
+    state.anchor = c.id;
+    if (bc) bc.postMessage({ type: 'like', cardId: c.id });
+    checkMatch(c.id);
+  }
+
+  nextCard();
+}
+
+function nextCard() {
+  let list = DECK.filter(d =>
+    !state.consumed.has(d.id) &&
+    !state.skipped.has(d.id) &&
+    !state.skippedTags.has(d.genre) &&
+    (state.filter === 'all' || d.genre === state.filter)
+  );
+  state.current = list[0] || null;
+  render();
+}
+
+function checkMatch(id) {
+  if (state.liked.has(id) && state.otherLiked.has(id) && !state.matched.has(id)) {
+    state.matched.add(id);
+    const c = DECK_BY_ID.get(id);
+    if (c) {
+      document.getElementById('match-emoji').textContent = c.emoji;
+      document.getElementById('match-card').textContent = c.title;
     }
-  };
-  
-  // Enter в поле ввода
+    document.getElementById('match').classList.remove('hidden');
+    state.anchor = null;
+    render();
+  }
+}
+
+function init() {
+  document.getElementById('pair-btn').onclick = connectPair;
   document.getElementById('pair-input').onkeydown = (e) => {
-    if(e.key === 'Enter'){
-      e.preventDefault();
-      const code = document.getElementById('pair-input').value.trim();
-      if(code) goToMainScreen();
-    }
+    if (e.key === 'Enter') { e.preventDefault(); connectPair(); }
   };
-  
-  // Фильтры
+  document.getElementById('pair-input').focus();
+
+  document.getElementById('btn-no').onclick = () => doSwipe('left');
+  document.getElementById('btn-yes').onclick = () => doSwipe('right');
+
   document.querySelectorAll('.filter').forEach(b => {
     b.onclick = () => {
       document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
@@ -171,154 +274,13 @@ document.addEventListener('DOMContentLoaded', () => {
       render();
     };
   });
-  
-  // Свайп влево
-  document.getElementById('btn-no').onclick = () => {
-    const c = state.current;
-    if(!c) return;
-    state.consumed.add(c.id);
-    state.skipped.add(c.id);
-    state.skippedTags.add(c.genre);
-    nextCard();
-  };
-  
-  // Свайп вправо
-  document.getElementById('btn-yes').onclick = () => {
-    const c = state.current;
-    if(!c) return;
-    state.consumed.add(c.id);
-    state.liked.add(c.id);
-    state.anchor = c.id;
-    // Простая синхронизация - сообщаем о лайке
-    if(window.bc) window.bc.postMessage({type:'like', cardId:c.id});
-    checkMatch(c.id);
-    nextCard();
-  };
-  
-  // Закрыть матч
+
   document.getElementById('match-close').onclick = () => {
-    matchEl.classList.add('hidden');
+    document.getElementById('match').classList.add('hidden');
   };
-  
-  // Начинаем с первой карточки
-  state.current = DECK[0];
-  render();
-});
-
-// Переход на главный экран
-function goToMainScreen(){
-  document.getElementById('pair-screen').classList.add('hidden');
-  document.getElementById('main-screen').classList.remove('hidden');
-  // Показываем первую карточку
-  state.current = DECK[0];
-  render();
 }
 
-// Рендеринг карточки
-function render(){
-  const c = state.current;
-  if(!c){
-    cardEl.classList.add('hidden');
-    document.getElementById('deck-empty').classList.remove('hidden');
-    return;
-  }
-  
-  document.getElementById('deck-empty').classList.add('hidden');
-  cardEl.classList.remove('hidden');
-  
-  // Постер — фон карточки
-  if(c.poster){
-    cardEl.style.backgroundImage = `url('${c.poster}')`;
-    cardEl.style.backgroundSize = 'cover';
-    cardEl.style.backgroundPosition = 'center';
-    if(emojiEl) emojiEl.style.display = 'none';
-  } else {
-    if(emojiEl) emojiEl.style.display = 'block';
-    if(emojiEl) emojiEl.textContent = '🎬';
-    cardEl.style.backgroundImage = 'none';
-    cardEl.style.background = '#0f0f23';
-  }
-  
-  // Заголовок
-  if(titleEl) titleEl.textContent = c.title;
-  
-  // Описание
-  if(subEl) subEl.textContent = c.sub;
-  
-  // Бейдж лайка
-  if(badgeEl){
-    if(state.otherLiked.has(c.id)){
-      badgeEl.style.opacity = '1';
-      badgeEl.style.color = '#ff5f5f';
-    } else {
-      badgeEl.style.opacity = '0.3';
-    }
-  }
-  
-  // Хинт о похожем
-  if(hintEl){
-    if(state.anchor && !state.matched.has(state.anchor)){
-      const a = DECK_BY_ID && DECK_BY_ID.get(state.anchor);
-      if(a && a.genre === c.genre) hintEl.textContent = 'Похожее под «' + a.title + '»';
-      else hintEl.textContent = '';
-    } else {
-      hintEl.textContent = '';
-    }
-  }
-  
-  // Позиционирование
-  cardEl.style.transform = `scale(${0.9 + Math.random()*0.2})`;
-}
-
-// Переход к следующей карточке
-function nextCard(){
-  // Фильтруем колоду
-  let next = DECK.filter(d => 
-    !state.consumed.has(d.id) && 
-    !state.skipped.has(d.id) && 
-    !state.skippedTags.has(d.genre) &&
-    (state.filter === 'all' || d.genre === state.filter)
-  )[0];
-  
-  if(!next) next = DECK[0]; // Фолбэк
-  
-  state.current = next;
-  render();
-}
-
-// Проверка мэтча
-function checkMatch(id){
-  if(state.liked.has(id) && state.otherLiked.has(id) && !state.matched.has(id)){
-    state.matched.add(id);
-    // Показываем мэтч
-    if(matchCardEl && matchEmojiEl){
-      matchCardEl.textContent = DECK_BY_ID.get(id).title;
-      matchEmojiEl.textContent = '💖';
-      matchEl.classList.remove('hidden');
-      // Авто-скрыть через 2 секунды
-      setTimeout(() => matchEl.classList.add('hidden'), 2000);
-    }
-    state.anchor = null;
-    render();
-  }
-}
-
-// Простая инициализация BroadcastChannel
-if(typeof BroadcastChannel !== 'undefined'){
-  try {
-    window.bc = new BroadcastChannel('pairtinder-sync');
-    window.bc.onmessage = (e) => {
-      if(e.data.type === 'like'){
-        const id = e.data.cardId;
-        state.otherLiked.add(id);
-        checkMatch(id);
-        render();
-      }
-    };
-  } catch(e){
-    console.log('BroadcastChannel not available');
-  }
-}
+document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
