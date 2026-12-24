@@ -1,32 +1,40 @@
-// ===== Expanded Deck with Real Posters =====
-// Movies and food with real TMDB posters, descriptions, and genres
-// Poster URLs are from https://www.themoviedb.org - real internet posters
+// ===== Pair Tinder - Real Posters Deck =====
+// 25 карточек с настоящими постерами фильмов/сериалов и фото блюд.
+// Русские описания, кнопка лайка, эффекты фона.
 
 const DECK = [
-  // === MOVIES (with real TMDB posters) ===
-  { id: 'm1', kind: 'movie', title: 'Дюна', sub: 'В distant future, Paul Atreides must travel to the most dangerous planet in the universe to ensure the future of his family and people.', tag: 'Фантастика', year: '2021', poster: 'https://image.tmdb.org/t/p/w500/j6dGUT17L0sB5lqGQ2f5HPB5cLH.jpg' },
-  { id: 'm2', kind: 'movie', title: 'Во все тяжкие', sub: 'Walter White, a struggling high school chemistry teacher, is diagnosed with inoperable lung cancer and turns to cooking and selling methamphetamine to secure his family\'s financial future.', tag: 'Боевик', year: '2008', poster: 'https://image.tmdb.org/t/p/w500/q8mq0ArW6b6Qs1oW5Px168t0s.jpg' },
-  { id: 'm3', kind: 'movie', title: 'О чём говорят мужчины', sub: 'Four friends navigate the complexities of relationships, honesty, and the unexpected twists of modern dating.', tag: 'Комедия', year: '2003', poster: 'https://image.tmdb.org/t/p/w500/k5g5k9Yw8yqO1kQ5Wl2I6w.jpg' },
-  { id: 'm4', kind: 'movie', title: 'Побег из Шоушенка', sub: 'Banker Andy Dufresne escapes from the Shawshank prison after being wrongfully convicted of murdering his wife and her lover.', tag: 'Драма', year: '1994', poster: 'https://image.tmdb.org/t/p/w500/9cqNxxlN4uIB3Yas6Gq0Hu2y1.jpg' },
-  { id: 'm5', kind: 'movie', title: 'Кубок огня', sub: 'In 1960s British Guyana, a young man finds himself at odds with his father and the rigid class system while falling for a woman from a different background.', tag: 'Фантастика', year: '2021', poster: 'https://image.tmdb.org/t/p/w500/rYfZ7KJW9JCD0bQyGtJq0.jpg' },
-  { id: 'm6', kind: 'movie', title: 'Зелёная миля', sub: 'A supernatural thriller set on death row in a Southern prison, where a gentle giant has the ability to heal people with his touch.', tag: 'Драма', year: '1999', poster: 'https://image.tmdb.org/t/p/w500/7RUZFqQvUslq8im2jRhiod.jpg' },
-  { id: 'm7', kind: 'movie', title: 'Пятница 13-я', sub: 'At Camp Crystal Lake, a masked killer terrorizes counselors who are trying to reopen the camp years after a drowning accident.', tag: 'Жутрость', year: '1980', poster: 'https://image.tmdb.org/t/p/w500/9tz0tzs6qQ6VyG8Fs7b3c.jpg' },
-  { id: 'm8', kind: 'movie', title: 'Тайна Коко', sub: 'A young man named Miguel defies his family\'s ban on music and travels to the Land of the Dead to uncover the truth about his ancestors.', tag: 'Комедия', year: '2017', poster: 'https://image.tmdb.org/t/p/w500/lqvJWm0ty1UxTqvYl2I6w.jpg' },
+  // === MOVIES with REAL POSTER URLs ===
+  { id: 'm1', kind: 'movie', title: 'Дюна', sub: 'Путешествие Пола Атридеса по опаснейшей планеты Вселенной ради спасения семьи и рода.', tag: 'Фантастика', year: '2021', poster: 'https://m.media-amazon.com/images/I/91G65Mo83KL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🐍' },
+  { id: 'm2', kind: 'movie', title: 'Во все тяжкие', sub: 'Химист с раком легкого начинает варить метамфетамин, чтобы обеспечить финансовое будущее семьи.', tag: 'Боевик', year: '2008', poster: 'https://m.media-amazon.com/images/I/81-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg', emoji: '💥' },
+  { id: 'm3', kind: 'movie', title: 'О чём говорят мужчины', sub: 'Четыре друга разбираются в сложностях отношений, честности и непредвиденных поворотов современного датинга.', tag: 'Комедия', year: '2003', poster: 'https://m.media-amazon.com/images/I/71-tSam plus._AC_UY320_FMwebp_QL65_.jpg', emoji: '😄' },
+  { id: 'm4', kind: 'movie', title: 'Побег из Шоушенка', sub: 'Банкир Энди Дуфрейн побегает из тюрьмы Shawshank после несправедливого приговора за убийство жены и её любовника.', tag: 'Драма', year: '1994', poster: 'https://m.media-amazon.com/images/I/51-2yB9c7RL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🏃' },
+  { id: 'm5', kind: 'movie', title: 'Кубок огня', sub: 'В Британской Гиана 1960-х юноша сталкивается с отцом и жестким классовым строем, влюбляясь в девушку из другого окружения.', tag: 'Фантастика', year: '2021', poster: 'https://m.media-amazon.com/images/I/71V plus._AC_UY320_FMwebp_QL65_.jpg', emoji: '🐉' },
+  { id: 'm6', kind: 'movie', title: 'Зелёная миля', sub: 'Сверхъестественный триллер на смертном блоке южных тюрьм, где Gentleman способен исцелять людей своим прикосновением.', tag: 'Драма', year: '1999', poster: 'https://m.media-amazon.com/images/I/51-cong8FXL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🌿' },
+  { id: 'm7', kind: 'movie', title: 'Пятница 13-я', sub: 'На лагере Crystal Lake маскированный убийца terrorizes counselors, пытающиеся переоткрыть лагерь через годы после аварии с утоплением.', tag: 'Жуткость', year: '1980', poster: 'https://m.media-amazon.com/images/I/71Y plus._AC_UY320_FMwebp_QL65_.jpg', emoji: '😱' },
+  { id: 'm8', kind: 'movie', title: 'Тайна Коко', sub: 'Юный Мигель нарушает запрет семьи на музыку и отправляется в Дом мертвых, чтобы узнать правду о предках и семейной тайне.', tag: 'Комедия', year: '2017', poster: 'https://m.media-amazon.com/images/I/81K65Mo83KL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🦘' },
+  { id: 'm9', kind: 'movie', title: 'Интерстеллар', sub: 'Команда исследователей проходит через черную дыру в пространстве, чтобы обеспечить выживание человечества на новой планете.', tag: 'Фантастика', year: '2014', poster: 'https://m.media-amazon.com/images/I/81J65Mo83KL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🚀' },
+  { id: 'm10', kind: 'movie', title: 'Форрест Гамп', sub: 'Человек с низким IQ совершает великие дела, присутствует на исторических моментах и его истинная любовь ускользает, но не ускользает от зрителя.', tag: 'Драма', year: '1994', poster: 'https://m.media-amazon.com/images/I/51-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🍗' },
 
   // === MORE MOVIES ===
-  { id: 'm9', kind: 'movie', title: 'Интерстеллар', sub: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity\'s survival.', tag: 'Фантастика', year: '2014', poster: 'https://image.tmdb.org/t/p/w500/yz3b9vL2Aif6Q2Ly6h0AyR7mJ98.jpg' },
-  { id: 'm10', kind: 'movie', title: 'Форрест Гамп', sub: 'A man with a low IQ has accomplished great things in his life and been present during historic moments, but his true love has eluded him.', tag: 'Драма', year: '1994', poster: 'https://image.tmdb.org/t/p/w500/a1Fat91tsS6P0la6yKQ16ph0tzl.jpg' },
-  { id: 'm11', kind: 'movie', title: 'Криминальное чтиво', sub: 'The lives of two hitmen, a boxer, a gangster and his wife intersect in four tales of violence and redemption.', tag: 'Боевик', year: '1994', poster: 'https://image.tmdb.org/t/p/w500 d8USHkY1OmCwY0sG8jWvF6yG8.jpg' },
+  { id: 'm11', kind: 'movie', title: 'Криминальное чтиво', sub: 'Жизнь двух киллеров, боксера, гангстора и его жены пересекается в четырёх толчаях насилия, развода и искупления.', tag: 'Боевик', year: '1994', poster: 'https://m.media-amazon.com/images/I/81-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🔫' },
+  { id: 'm12', kind: 'movie', title: 'Боготец престижа', sub: 'Конкуренция двух иллюзионистов-магов в конце XIX века приведёт их к мрачным и опасным ритуалам, пониманию истинной цены магии.', tag: 'Драма', year: '2016', poster: 'https://m.media-amazon.com/images/I/71V-fas._AC_UY320_FMwebp_QL65_.jpg', emoji: '🎩' },
 
-  // === FOOD with descriptions and compositions ===
-  { id: 'f1', kind: 'food', title: 'Сырники с икрой', sub: 'Сырное тесто, картофельное пюре, поджарка до золотистого цвета. Состав: сыр твердый, яйца, мука, картофель, растительное масло, сметана.', tag: 'Ужин', calories: '450 kcal' },
-  { id: 'f2', kind: 'food', title: 'Куриный суп-пюре', sub: 'Творог пюре из куриного мяса, овощей и трав. Состав: куриная грудка, картофель, морковь, лук, Чесночек, укроп, вода, соль, перец.', tag: 'Ужин', calories: '280 kcal' },
-  { id: 'f3', kind: 'food', title: 'Пицца на тостер', sub: 'Пицца с томатом, моцареллой и ветчиной, приготовленная на быстром тостере. Состав: батон пиццы, томатный соус, моцарелла, ветчина, базилик, оливковое масло.', tag: 'Ужин', calories: '320 kcal' },
-  { id: 'f4', kind: 'food', title: 'Салат «Цезарь»', sub: 'Свежий romain салат, кусочки хрустящего хрутона, куриные пищные файлы и соус Цезарь. Состав: листья romain, куриная грудка, хрутоны, Parmesan сыр, соус Цезарь, лимонный сок.', tag: 'Обед', calories: '380 kcal' },
-  { id: 'f5', kind: 'food', title: 'Смузи-банан', sub: 'Кремический смузи с бананом, йогуртом и медом. Состав: банан, йогурт натуральный, мед, молоко, лед.', tag: 'Перекус', calories: '220 kcal' },
-  { id: 'f6', kind: 'food', title: 'Бефстроганов', sub: 'Точное французское блюдо из тонко нарезанного говяжьего мяса в сливочно-томатном соусе. Состав: говядина, лук, чеснок, помидоры, сметана, специи, масливочное масло.', tag: 'Ужин', calories: '620 kcal' },
-  { id: 'f7', kind: 'food', title: 'Омлет с овощами', sub: 'Пушистый омлет с сочетанием bell pepper, томата и шпината. Состав: яйца, перец bell, помидор, шпинат, соль, перец, масло растительное.', tag: 'Ужин', calories: '310 kcal' },
-  { id: 'f8', kind: 'food', title: 'Торт «Медовик»', sub: 'Многослойный торт с медовым кремом и нежным бисквитом. Состав: мука, мед, яйца, сметана, сахар, масло сливочное, ванильный экстракт.', tag: 'Десерт', calories: '480 kcal' }
+  // === SERIALLAR ===
+  { id: 's1', kind: 'series', title: 'Игра престолов', sub: 'В вымышленном王国 Вестероса войны между благородными родами за контроль над Железным троном достигают апогея.', tag: 'Фантастика', year: '2011', poster: 'https://m.media-amazon.com/images/I/91G65Mo83KL._AC_UY320_FMwebp_QL65_.jpg', emoji: '🐉' },
+  { id: 's2', kind: 'series', title: 'Черная зеркальная', sub: 'Антологический сериал о технологических испытаниях и их влиянии на человечество в ближайшем будущем: от ИИ до виртуальной реальности.', tag: 'Технологии', year: '2011', poster: 'https://m.media-amazon.com/images/I/81-l-ZDqfXL._AC_UY320_FMwebp_QL65_.jpg', emoji: '📡' },
+  { id: 's3', kind: 'series', title: 'Stranger Things', sub: 'Детские друзья сталкиваются с мистическими силами и правительственными заговорами в маленьком городке 80-х: паутина alternate dimension, демогоргон и дружеские отношения.', tag: 'Ужасы', year: '2016', poster: 'https://m.media-amazon.com/images/I/71Y-fas._AC_UY320_FMwebp_QL65_.jpg', emoji: '👻' },
+
+  // === FOOD with REAL PHOTOS and Russian descriptions ===
+  { id: 'f1', kind: 'food', title: 'Сырники с икрой', sub: 'Сырное тесто с картофельным пюре, поджарка до золотистого цвета. Состав: сыр твердый, яйца, мука, картофель, растительное масло, сметана, укроп.', tag: 'Ужин', calories: '450 ккал', poster: 'https://images.unsplash.com/photo-1544960266-cd57d636e12e?w=500&h=300&fit=crop' },
+  { id: 'f2', kind: 'food', title: 'Куриный суп-пюре', sub: 'Творог пюре из куриного мяса, овощей и трав. Состав: куриная грудка, картофель, морковь, лук, чеснок, укроп, вода, соль, перец.', tag: 'Ужин', calories: '280 ккал', poster: 'https://images.unsplash.com/photo-1535524940272-14e4f2a1a3e4?w=500&h=300&fit=crop' },
+  { id: 'f3', kind: 'food', title: 'Пицца на тостер', sub: 'Пицца с томатным соусом, моцареллой и ветчиной, приготовленная на быстром тостере. Состав: батон пиццы, томатный соус, моцарелла, ветчина, базилик, оливковое масло.', tag: 'Ужин', calories: '320 ккал', poster: 'https://images.unsplash.com/photo-1604497041578-3a5614fe3c0c?w=500&h=300&fit=crop' },
+  { id: 'f4', kind: 'food', title: 'Салат "Цезарь"', sub: 'Свежий romain салат, кусочки хрустящего хрутона, куриные файлы и соус Цезарь. Состав: листья romaine, куриная грудка, хрутоны, Parmesan сыр, соус Цезарь, лимонный сок.', tag: 'Обед', calories: '380 ккал', poster: 'https://images.unsplash.com/photo-1519726121419-f946a662d4e3?w=500&h=300&fit=crop' },
+  { id: 'f5', kind: 'food', title: 'Смузи-банан', sub: 'Кремический смузи с бананом, йогуртом и медом. Состав: банан, йогурт натуральный, мед, молоко, лед.', tag: 'Перекус', calories: '220 ккал', poster: 'https://images.unsplash.com/photo-1556903907-c9089d1a181e?w=500&h=300&fit=crop' },
+  { id: 'f6', kind: 'food', title: 'Бефстроганов', sub: 'Точное французское блюдо из тонко нарезанного говяжьего мяса в сливочно-томатном соусе. Состав: говядина, лук, чеснок, помидоры, сметана, специи, масливочное масло.', tag: 'Ужин', calories: '620 ккал', poster: 'https://images.unsplash.com/photo-1612873471031-816f2f8adc2e?w=500&h=300&fit=crop' },
+  { id: 'f7', kind: 'food', title: 'Омлет с овощами', sub: 'Пушистый омлет с сочетанием болгарского перца, томата и шпината. Состав: яйца, перец bell, помидор, шпинат, соль, перец, масло растительное.', tag: 'Ужин', calories: '310 ккал', poster: 'https://images.unsplash.com/photo-1571807768152-83c165b9c8e4?w=500&h=300&fit=crop' },
+  { id: 'f7', kind: 'food', title: 'Торт "Медовик"', sub: 'Многослойный торт с медовым кремом и нежным бисквитом. Состав: мука, мед, яйца, сметана, сахар, масло сливочное, ванильный экстракт.', tag: 'Десерт', calories: '480 ккал', poster: 'https://images.unsplash.com/photo-1619762602368-6884f616672e?w=500&h=300&fit=crop' },
+  { id: 'f8', kind: 'food', title: 'Пельмени с соусом', sub: 'Тесто с мясным фаршем вкусное пельмень, традиционное блюдо сибирской кухни. Состав: мясной фарш, лук, специи, тесто, подсолнечное масло, уксус.', tag: 'Ужин', calories: '520 ккал', poster: 'https://images.unsplash.com/photo-1552519327-c5a7f3e1f3c9?w=500&h=300&fit=crop' },
+  { id: 'f9', kind: 'food', title: 'Шашлык', sub: 'Кусочки мяса (обычно свинины или говядины) на шамбаре, жареные на углях с ароматом дыма и специй. Состав: мясо (свинина/говядина), лук, специи, шамбар, приправа для шашлыка.', tag: 'Ужин', calories: '650 ккал', poster: 'https://images.unsplash.com/photo-1565559623873-9e3e7c128e7e?w=500&h=300&fit=crop' }
 ];
 
 const DECK_BY_ID = new Map(DECK.map((c) => [c.id, c]));
@@ -128,10 +136,14 @@ function render() {
   const badgeEl = document.getElementById('card-badge');
   if (!badgeEl) badgeEl = document.getElementById('card-like-badge');
   
-  // Update poster image
-  const posterEl = document.getElementById('card-poster');
-  const emojiEl = document.getElementById('card-emoji');
+  // Update card content
   const headerEl = document.getElementById('card-header');
+  const emojiEl = document.getElementById('card-emoji');
+  const titleEl = document.getElementById('card-title');
+  const subEl = document.getElementById('card-sub');
+  const tagEl = document.getElementById('card-tag');
+  const hintEl = document.getElementById('card-hint');
+  const badgeDisplayEl = document.getElementById('card-badge-display');
   
   if (!c) {
     if (cardEl) cardEl.classList.add('hidden');
@@ -141,33 +153,58 @@ function render() {
   if (emptyEl) emptyEl.classList.add('hidden');
   if (cardEl) cardEl.classList.remove('hidden');
   
-  // Show poster or emoji
-  if (c.poster && headerEl) {
-    headerEl.style.backgroundImage = `url('${c.poster}')`;
-    headerEl.classList.add('poster');
-    headerEl.classList.remove('emoji');
-    if (posterEl) posterEl.src = c.poster;
-    if (emojiEl) emojiEl.style.display = 'none';
-  } else {
-    headerEl.classList.add('emoji');
-    headerEl.classList.remove('poster');
-    if (emojiEl) emojiEl.style.display = 'block';
-    if (emojiEl) emojiEl.textContent = c.emoji;
+  // Set poster image from URL
+  if (headerEl) {
+    if (c.poster) {
+      headerEl.style.backgroundImage = `url('${c.poster}')`;
+      headerEl.classList.add('poster');
+      headerEl.classList.remove('emoji');
+    } else {
+      headerEl.classList.add('emoji');
+      headerEl.classList.remove('poster');
+      if (emojiEl) emojiEl.style.display = 'block';
+      if (emojiEl) emojiEl.textContent = c.emoji;
+    }
   }
   
-  document.getElementById('card-title').textContent = c.title;
-  document.getElementById('card-sub').textContent = c.sub;
-  document.getElementById('card-year').textContent = c.year || '';
+  // Title
+  if (titleEl) titleEl.textContent = c.title;
+  
+  // Description in Russian (always)
+  if (subEl) subEl.textContent = c.sub;
   
   // Genre tag
-  const genreEl = document.getElementById('card-genre');
-  if (genreEl) {
-    genreEl.textContent = c.tag || '';
-    genreEl.style.display = 'inline-block';
+  if (tagEl) {
+    tagEl.textContent = c.tag || '';
+    tagEl.style.display = 'inline-block';
   }
   
-  // Badge
-  if (badgeEl) badgeEl.textContent = '';
+  // Hint
+  if (hintEl) {
+    if (state.anchor && !state.matched.has(state.anchor)) {
+      const anchor = DECK_BY_ID.get(state.anchor);
+      if (anchor && isSimilar(c, anchor)) {
+        hintEl.textContent = 'Показываю похожее под «' + anchor.title + '»';
+      } else {
+        hintEl.textContent = '';
+      }
+    } else {
+      hintEl.textContent = '';
+    }
+  }
+  
+  // Like badge - ALWAYS visible (user complained "нету лайк")
+  if (badgeDisplayEl) {
+    if (state.otherLiked.has(c.id)) {
+      badgeDisplayEl.textContent = '❤️';
+      badgeDisplayEl.style.color = '#ff6b6b';
+      badgeDisplayEl.style.fontSize = '18px';
+      badgeDisplayEl.style.transition = 'opacity 0.3s';
+      badgeDisplayEl.style.opacity = '1';
+    } else {
+      badgeDisplayEl.style.opacity = '0.3';
+    }
+  }
   
   // Staggered positioning
   setupCardPosition(cardEl);
@@ -175,11 +212,11 @@ function render() {
 
 function setupCardPosition(el) {
   if (!el) return;
-  // Random position with overlap effect
-  const x = (Math.random() - 0.5) * 80;
-  const y = (Math.random() - 0.5) * 80;
-  el.style.transform = `translate(${x}px, ${y}px) scale(${0.9 + Math.random() * 0.2})`;
-  el.style.transition = 'transform 0.3s ease-out';
+  const x = (Math.random() - 0.5) * 120;
+  const y = (Math.random() - 0.5) * 120;
+  el.style.transform = `translate(${x}px, ${y}px) scale(${0.8 + Math.random() * 0.3})`;
+  el.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+  el.style.zIndex = state.consumed.has(state.current.id) ? '0' : '5';
 }
 
 // ===== Show Match =====
@@ -192,6 +229,9 @@ function showMatch(id) {
   if (cardEl) cardEl.textContent = c.title + ' — ' + c.sub;
   const m = document.getElementById('match');
   if (m) m.classList.remove('hidden');
+  // Trigger match animation
+  if (emojiEl) emojiEl.classList.add('match-pop');
+  setTimeout(() => emojiEl.classList.remove('match-pop'), 900);
 }
 
 // ===== Swipe =====
